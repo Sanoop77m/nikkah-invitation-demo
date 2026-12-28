@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayaan & Zara · Nikkah invitation (sample)</title>
-<meta name="description" content="A sample animated Nikkah invitation: open the envelope, scratch to reveal the date, with music, countdown, venue map and RSVP.">
+<title>Ayaan &amp; Zara · Nikkah invitation (sample)</title>
+<meta name="description" content="You are invited to the Nikkah of Ayaan &amp; Zara. Open the invitation to reveal the date.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ayaan & Zara · Nikkah invitation (sample)">
-<meta property="og:description" content="You are invited to the Nikkah of Ayaan & Zara. Open the invitation to reveal the date.">
+<meta property="og:title" content="Ayaan &amp; Zara · Nikkah invitation (sample)">
+<meta property="og:description" content="You are invited to the Nikkah of Ayaan &amp; Zara. Open the invitation to reveal the date.">
 <meta property="og:image" content="https://sanoop77m.github.io/nikkah-invitation-demo/og.jpg">
 <meta property="og:url" content="https://sanoop77m.github.io/nikkah-invitation-demo/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#0b1230">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d6b46a'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' fill='%230b1230' font-family='serif'%3EA%7CZ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d6b46a'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' fill='%230b1230' font-family='serif'%3ER%7CF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -167,6 +167,19 @@ main{transition:opacity 1s ease}
 body.locked main{opacity:0}
 .ghostcard{position:fixed;z-index:25;background:var(--ivory);border-radius:4px;box-shadow:0 30px 70px #000a;pointer-events:none}
 .ghostcard::before{content:"";position:absolute;inset:10px;border:1px solid var(--gold);border-radius:8px;outline:1px solid #d6b46a77;outline-offset:-6px}
+.gal{columns:3 200px;column-gap:14px;margin-top:40px;text-align:start}
+@media (max-width:600px){.gal{columns:2;column-gap:10px}}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;break-inside:avoid;border-radius:12px;overflow:hidden;box-shadow:0 16px 34px #0007;outline:1px solid #d6b46a66;outline-offset:-1px;transition:transform .35s ease}
+@media (max-width:600px){.gal button{margin-bottom:10px}}
+.gal button:hover{transform:translateY(-3px)}
+.gal img{display:block;width:100%;height:auto}
+#lb{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#000e;padding:56px 12px}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 30px 80px #000;touch-action:pan-y}
+#lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #d6b46a88;background:#0b1230cc;color:var(--gold2);font:400 28px/1 Georgia,serif;display:grid;place-items:center}
+#lb button[hidden]{display:none}
+#lbClose{top:14px;right:14px}#lbPrev{left:12px;top:50%;translate:0 -50%}#lbNext{right:12px;top:50%;translate:0 -50%}
+#lbCount{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:600 12px Cinzel,serif;letter-spacing:.2em;color:var(--gold2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#petals{display:none}}
 </style>
 </head>
@@ -288,6 +301,14 @@ body.locked main{opacity:0}
     </div>
   </section>
 
+  <section id="gallery" hidden>
+    <div class="wrap reveal">
+      <div class="eyebrow">Moments together</div>
+      <h2>Our story in pictures</h2>
+      <div class="gal" id="gal"></div>
+    </div>
+  </section>
+
   <section id="venue">
     <div class="wrap reveal">
       <div class="eyebrow">Where we gather</div>
@@ -334,6 +355,13 @@ body.locked main{opacity:0}
     </div>
   </section>
 </main>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <img id="lbImg" alt="">
+  <button id="lbClose" type="button" aria-label="Close">&times;</button>
+  <button id="lbPrev" type="button" aria-label="Previous photo">&lsaquo;</button>
+  <button id="lbNext" type="button" aria-label="Next photo">&rsaquo;</button>
+  <div id="lbCount"></div>
+</div>
 
 <footer>
   <div class="ar">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
@@ -347,20 +375,25 @@ body.locked main{opacity:0}
 {
 /* ======= Edit the wedding details here ======= */
 const W = {
-  // SAMPLE INVITATION: the couple, venue and date below are fictional.
-  groom: "Ayaan",
-  bride: "Zara",
-  date: "2027-12-12T11:00",
-  timeText: "at eleven o’clock in the morning",
-  venue: "The Pearl Garden Hall",
-  city: "Kozhikode, Kerala",
-  address: "Beach Road, Kozhikode, Kerala",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Kozhikode+Beach",
-  venueNote: "Lunch will be served after the Nikkah.",
-  rsvpBy: "1 December 2027",
-  whatsapp: "",                // demo: replies are copied instead of sent
-  musicFile: "",               // demo: the built-in soft melody
-  remember: false              // demo: visitors can scratch the card again every time
+  "//": "SAMPLE INVITATION: the couple, venue and date are fictional.",
+  "groom": "Ayaan",
+  "bride": "Zara",
+  "date": "2027-12-12T11:00",
+  "timeText": "at 11:00 am",
+  "venue": "The Pearl Garden Hall",
+  "city": "",
+  "address": "Beach Road, Kozhikode, Kerala",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kozhikode+Beach",
+  "venueNote": "Lunch will be served after the Nikkah.",
+  "rsvpBy": "1 December 2027",
+  "whatsapp": "",
+  "gallery": [
+    "gallery-1.jpg",
+    "gallery-2.jpg",
+    "gallery-3.jpg"
+  ],
+  "musicFile": "",
+  "remember": false
 };
 /* ============================================= */
 
@@ -379,7 +412,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("envGroom").textContent = W.groom;
 $("envBride").textContent = W.bride;
 $("envDate").textContent = "✦ Save the date ✦";
-const KEY = "nikkah-date-revealed";
+const KEY = "nikkah-date-revealed-" + (W.groom + W.bride).toLowerCase().replace(/[^a-z0-9]/g, "");
 let revealed = false;
 try { if (W.remember !== false) revealed = localStorage.getItem(KEY) === "1"; } catch {}
 function renderDates(){
@@ -387,6 +420,7 @@ function renderDates(){
   $("vWhen").textContent = revealed ? `${days[when.getDay()]}, ${longDate}` + (W.timeText ? ` · ${W.timeText}` : "") : "Scratch the gold card above to reveal the date";
   $("footDate").textContent = revealed ? `${pad(when.getDate())} · ${pad(when.getMonth()+1)} · ${when.getFullYear()}` : "";
 }
+document.querySelector("link[rel=icon]").href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#d6b46a"/><text x="32" y="41" font-size="24" text-anchor="middle" fill="#0b1230" font-family="serif">${W.groom[0]}|${W.bride[0]}</text></svg>`);
 document.querySelectorAll(".seal .mono").forEach(m => m.textContent = `${W.groom[0]}|${W.bride[0]}`);
 $("heroNames").append(W.groom, Object.assign(document.createElement("i"),{textContent:"&"}), W.bride);
 $("dDay").textContent = days[when.getDay()];
@@ -663,7 +697,7 @@ addEventListener("scroll", () => {          // petals travel with you in the dir
 }, {passive:true});
 addEventListener("pointerdown", e => {
   if (!opened || document.body.classList.contains("locked")) return;
-  if (e.target.closest("button,a,input,textarea,select,label,form,#foil,#thanks")) return;
+  if (e.target.closest("button,a,input,textarea,select,label,form,#foil,#thanks,#lb")) return;
   shower(e.clientX, e.clientY, 16);
 });
 function shower(x, y, n){
@@ -719,6 +753,44 @@ function burst(n){
   for (let i=0;i<n;i++) petals.push(Object.assign(newPetal(true), {x:innerWidth*(.3+Math.random()*.4), y:innerHeight*.35, vy:-3+Math.random()*2.5, vx:-2.5+Math.random()*5, temp:true}));
   trim();
 }
+
+/* ---------- photo gallery: tap a photo to see it large, swipe or use the arrows ---------- */
+const pics = Array.isArray(W.gallery) ? W.gallery.filter(Boolean) : [];
+if (pics.length){
+  $("gallery").hidden = false;
+  pics.forEach((src, i) => {
+    const b = Object.assign(document.createElement("button"), {type:"button"});
+    b.setAttribute("aria-label", `Open photo ${i+1} of ${pics.length}`);
+    b.append(Object.assign(document.createElement("img"), {src, alt:`Photo ${i+1} of ${W.groom} and ${W.bride}`, loading:"lazy", decoding:"async"}));
+    b.addEventListener("click", () => showPic(i));
+    $("gal").append(b);
+  });
+}
+let picAt = 0, lastFocus = null;
+function showPic(i){
+  picAt = (i + pics.length) % pics.length;
+  $("lbImg").src = pics[picAt]; $("lbImg").alt = `Photo ${picAt+1} of ${W.groom} and ${W.bride}`;
+  $("lbCount").textContent = `${picAt+1} / ${pics.length}`;
+  $("lbPrev").hidden = $("lbNext").hidden = pics.length < 2;
+  if ($("lb").hidden){ lastFocus = document.activeElement; $("lb").hidden = false; document.body.style.overflow = "hidden"; $("lbClose").focus(); }
+}
+function closePic(){ $("lb").hidden = true; document.body.style.overflow = ""; lastFocus?.focus(); }
+$("lbClose").addEventListener("click", closePic);
+$("lbPrev").addEventListener("click", () => showPic(picAt - 1));
+$("lbNext").addEventListener("click", () => showPic(picAt + 1));
+$("lb").addEventListener("click", e => { if (e.target === $("lb")) closePic(); });
+addEventListener("keydown", e => {
+  if ($("lb").hidden) return;
+  if (e.key === "Escape") closePic();
+  else if (e.key === "ArrowLeft") showPic(picAt - 1);
+  else if (e.key === "ArrowRight") showPic(picAt + 1);
+});
+let swipeX = null;
+$("lbImg").addEventListener("pointerdown", e => swipeX = e.clientX);
+$("lbImg").addEventListener("pointerup", e => {
+  if (swipeX !== null && Math.abs(e.clientX - swipeX) > 40) showPic(picAt + (e.clientX < swipeX ? 1 : -1));
+  swipeX = null;
+});
 
 /* ---------- RSVP ---------- */
 let reply = "";
